@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - Goodhope Technology</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen flex flex-col">
+
+  <!-- Navigation -->
+  <header class="bg-white dark:bg-gray-800 shadow-md sticky top-0 z-50">
+    <nav class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <div class="flex items-center space-x-4">
+        <div class="w-16 h-16 rounded-full overflow-hidden border-4 border-gray-300 shadow-md">
+          <img src="logo.jpg" alt="Logo" class="w-full h-full object-cover">
+        </div>
+        <div class="text-2xl font-bold tracking-wide">Goodhope Technology</div>
+      </div>
+
+      <ul class="hidden md:flex space-x-6 font-medium">
+        <li><a href="index.html" class="hover:text-blue-500 transition-colors">Home</a></li>
+        <li><a href="about.html" class="hover:text-blue-500 transition-colors">About</a></li>
+        <li><a href="services.html" class="hover:text-blue-500 transition-colors">Services</a></li>
+        <li><a href="contacts.html" class="hover:text-blue-500 transition-colors">Contact</a></li>
+      </ul>
+
+      <button id="modeToggle" class="px-4 py-2 bg-gray-200 dark:bg-gray-700 dark:text-white rounded-md shadow">
+        🌙 Dark Mode
+      </button>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bg-white dark:bg-gray-800 py-20">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center">
+      <!-- Left Text -->
+      <div class="max-w-lg space-y-6">
+        <h1 class="text-4xl md:text-5xl font-extrabold">
+          About <span class="text-yellow-400">Goodhope Technology</span>
+        </h1>
+        <p class="text-lg md:text-xl text-gray-700 dark:text-gray-300">
+          At Goodhope Technology, we provide top-notch computer maintenance, device sales, graphics design, and professional computer hygiene services. 
+          Our mission is to empower businesses and individuals with reliable technology solutions.
+        </p>
+      </div>
+      <!-- Right Image -->
+      <div class="mt-10 md:mt-0 md:ml-10">
+        <img src="about-image.jpg" alt="About Goodhope" class="w-full max-w-md rounded-2xl shadow-lg">
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission & Vision Section -->
+  <section class="py-16 bg-gray-50 dark:bg-gray-900">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10">
+      <div class="bg-white dark:bg-gray-800 p-8 rounded-xl shadow-md">
+        <h2 class="text-2xl font-bold mb-4">Our Mission</h2>
+        <p class="text-gray-700 dark:text-gray-300">
+          To deliver reliable and professional technology services, helping clients maintain, upgrade, and optimize their computers and devices.
+        </p>
+      </div>
+      <div class="bg-white dark:bg-gray-800 p-8 rounded-xl shadow-md">
+        <h2 class="text-2xl font-bold mb-4">Our Vision</h2>
+        <p class="text-gray-700 dark:text-gray-300">
+          To be the most trusted technology partner in Tanzania and beyond, providing innovative solutions and exceptional customer service.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <h2 class="text-3xl font-bold mb-10">Meet Our Team</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+        <!-- Team Member -->
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md">
+          <img src="team1.jpg" alt="Team Member" class="w-32 h-32 mx-auto rounded-full object-cover mb-4">
+          <h3 class="text-xl font-bold">John Doe</h3>
+          <p class="text-gray-700 dark:text-gray-300">Computer Technician</p>
+        </div>
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md">
+          <img src="team2.jpg" alt="Team Member" class="w-32 h-32 mx-auto rounded-full object-cover mb-4">
+          <h3 class="text-xl font-bold">Jane Smith</h3>
+          <p class="text-gray-700 dark:text-gray-300">Graphics Designer</p>
+        </div>
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md">
+          <img src="team3.jpg" alt="Team Member" class="w-32 h-32 mx-auto rounded-full object-cover mb-4">
+          <h3 class="text-xl font-bold">Ali Khamis</h3>
+          <p class="text-gray-700 dark:text-gray-300">IT Support</p>
+        </div>
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md">
+          <img src="team4.jpg" alt="Team Member" class="w-32 h-32 mx-auto rounded-full object-cover mb-4">
+          <h3 class="text-xl font-bold">Mary Mwajuma</h3>
+          <p class="text-gray-700 dark:text-gray-300">Sales & Marketing</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 dark:bg-gray-800 text-white text-center py-6 mt-auto">
+    <p>&copy; 2025 Goodhope Technology. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Dark/Light Mode Script -->
+  <script>
+    const toggleBtn = document.getElementById("modeToggle");
+    const html = document.documentElement;
+
+    if (localStorage.getItem("theme") === "dark") {
+      html.classList.add("dark");
+      toggleBtn.textContent = "☀️ Light Mode";
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      html.classList.toggle("dark");
+      if (html.classList.contains("dark")) {
+        toggleBtn.textContent = "☀️ Light Mode";
+        localStorage.setItem("theme", "dark");
+      } else {
+        toggleBtn.textContent = "🌙 Dark Mode";
+        localStorage.setItem("theme", "light");
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Activate class-based dark mode
+    tailwind.config = {
+      darkMode: 'class',
+    }
+  </script>
+    <style>
+    /* Work Grid Section */
+#work {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 40px;
+  max-width: 900px;      /* keeps the grid small */
+  margin: 30px auto;     /* centers the section */
+  padding: 10px;
+}
+
+/* Project cards */
+#work .project-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+#work figure {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+#work figure:hover {
+  transform: scale(1.03);
+}
+
+/* Image */
+#work img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Caption */
+#work figcaption {
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+#work figcaption .tag {
+  background: #111;
+  color: #fff;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 8px;
+}
+
+/* Navbar Dropdown Menu */
+.navbar li {
+  position: relative;
+}
+
+/* Hide the dropdown initially */
+.navbar li ul {
+  position: absolute;
+  top: 100%; /* Just below the parent li */
+  left: 0;
+  width: 160px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  transform: translateY(10px);
+  z-index: 50;
+}
+
+/* Show dropdown on hover */
+.navbar li:hover > ul {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Dropdown links */
+.navbar li ul li a {
+  display: block;
+  padding: 10px 15px;
+  color: #111;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border-radius: 6px;
+}
+
+/* Hover effect */
+.navbar li ul li a:hover {
+  background-color: #3b82f6; /* Tailwind Blue-500 */
+  color: white;
+}
+
+/* Dark mode adjustments */
+.dark .navbar li ul {
+  background-color: #1f2937; /* Tailwind Gray-800 */
+}
+
+.dark .navbar li ul li a:hover {
+  background-color: #2563eb; /* Tailwind Blue-600 */
+}
+
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-900 dark:bg-gray-900 dark:text-gray-100 min-h-screen flex flex-col transition-colors duration-500">
+
+<!-- Navigation Bar -->
+<header class="bg-white dark:bg-gray-800 shadow-md sticky top-0 z-50">
+  <nav class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <!-- Logo + Profile Image -->
+    <div class="flex items-center space-x-4">
+      <div class="w-20 h-20 rounded-full overflow-hidden border-4 border-gray-300 shadow-md">
+        <img src="logo.jpg" alt="Profile Image" class="w-full h-full object-cover">
+      </div>
+      <div class="text-2xl font-bold tracking-wide">GoodHope<br> Technology</div>
+    </div>
+
+    <!-- Navigation Links -->
+<ul class="hidden md:flex space-x-6 font-medium">
+  <li><a href="index.html" class="hover:text-blue-500 transition-colors">Home</a></li>
+  <li><a href="About.html" class="hover:text-blue-500 transition-colors">About</a></li>
+  <li><a href="Services.html" class="hover:text-blue-500 transition-colors">Services</a></li>
+
+  <li><a href="contacts.html" class="hover:text-blue-500 transition-colors">Contacts</a></li>
+</ul>
+    <!-- Dark/Light Mode Button -->
+    <button id="modeToggle" class="px-4 py-2 bg-gray-200 dark:bg-gray-700 dark:text-white rounded-md shadow">
+      🌙 Dark Mode
+    </button>
+  </nav>
+</header>
+<script>
+  const btn = document.getElementById('videosBtn');
+  const dropdown = document.getElementById('videosDropdown');
+
+  // Toggle dropdown on click
+  btn.addEventListener('click', () => {
+    dropdown.classList.toggle('hidden');
+  });
+
+  // Close dropdown when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!btn.contains(e.target) && !dropdown.contains(e.target)) {
+      dropdown.classList.add('hidden');
+    }
+  });
+</script>
+<!-- Light/Dark Toggle Script -->
+<script>
+  const toggleBtn = document.getElementById("modeToggle");
+  const html = document.documentElement;
+
+  // Load saved mode
+  if (localStorage.getItem("theme") === "dark") {
+    html.classList.add("dark");
+    toggleBtn.textContent = "☀️ Light Mode";
+  }
+
+  toggleBtn.addEventListener("click", () => {
+    html.classList.toggle("dark");
+    if (html.classList.contains("dark")) {
+      toggleBtn.textContent = "☀️ Light Mode";
+      localStorage.setItem("theme", "dark");
+    } else {
+      toggleBtn.textContent = "🌙 Dark Mode";
+      localStorage.setItem("theme", "light");
+    }
+  });
+</script>
+
+  <!-- Main Content -->
+  <main class="flex-grow">
+    <!-- Hero Section -->
+    <section class="bg-white dark:bg-gray-900 text-center py-16">
+      <h1 class="text-4xl md:text-5xl font-extrabold">Contact Us</h1>
+      <p class="mt-4 text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+        We’d love to hear from you! Get in touch for any inquiries, support, or service requests.
+      </p>
+    </section>
+
+    <!-- Contact Form + Info Section -->
+    <section class="bg-gray-50 dark:bg-gray-800 py-16">
+      <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12">
+        
+        <!-- Contact Form -->
+        <div class="bg-white dark:bg-gray-900 p-8 rounded-xl shadow-md">
+          <h2 class="text-2xl font-bold mb-6">Send Us a Message</h2>
+          <form action="#" method="POST" class="space-y-4">
+            <div>
+              <label for="name" class="block text-sm font-medium">Your Name</label>
+              <input type="text" id="name" name="name" required
+                     class="mt-1 w-full p-3 border rounded-lg bg-gray-50 dark:bg-gray-800 dark:border-gray-700 focus:ring-2 focus:ring-teal-500">
+            </div>
+            <div>
+              <label for="email" class="block text-sm font-medium">Your Email</label>
+              <input type="email" id="email" name="email" required
+                     class="mt-1 w-full p-3 border rounded-lg bg-gray-50 dark:bg-gray-800 dark:border-gray-700 focus:ring-2 focus:ring-teal-500">
+            </div>
+            <div>
+              <label for="message" class="block text-sm font-medium">Your Message</label>
+              <textarea id="message" name="message" rows="5" required
+                        class="mt-1 w-full p-3 border rounded-lg bg-gray-50 dark:bg-gray-800 dark:border-gray-700 focus:ring-2 focus:ring-teal-500"></textarea>
+            </div>
+            <button type="submit" class="w-full bg-teal-500 hover:bg-teal-600 text-white py-3 rounded-lg font-semibold shadow transition">
+              Send Message
+            </button>
+          </form>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="bg-white dark:bg-gray-900 p-8 rounded-xl shadow-md">
+          <h2 class="text-2xl font-bold mb-6">Get in Touch</h2>
+          <ul class="space-y-4">
+            <li>
+              <span class="font-semibold">📍 Address:</span><br>
+              Muheza, Tanga
+            </li>
+            <li>
+              <span class="font-semibold">📞 Phone:</span><br>
+              +255 712 345 678
+            </li>
+            <li>
+              <span class="font-semibold">📧 Email:</span><br>
+              <a href="mailto:info@goodhopetech.com" class="text-teal-500 hover:underline">info@goodhopetech.com</a>
+            </li>
+
+            <li>
+              <span class="font-semibold">World wide:</span><br>
+              <img src="globe.png" alt="Profile Image" class="w-13 h-15 object-cover">
+            </li>
+
+          </ul>
+
+      
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Social Media Section -->
+<section class="py-12 bg-gray-100 dark:bg-gray-900">
+  <div class="max-w-4xl mx-auto px-6 text-center">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800 dark:text-gray-100">Connect With Us</h2>
+    <p class="mb-8 text-gray-600 dark:text-gray-300">Follow us on social media and stay updated with our latest work.</p>
+    
+    <div class="flex justify-center space-x-6">
+      <!-- Facebook -->
+      <a href="https://facebook.com/yourpage" target="_blank" class="text-gray-600 hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-500">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M22 12a10 10 0 10-11.5 9.9v-7h-2v-3h2v-2.3c0-2 1.2-3.2 3-3.2.9 0 1.8.1 1.8.1v2h-1c-1 0-1.3.6-1.3 1.2V12h2.5l-.4 3h-2.1v7A10 10 0 0022 12z"/>
+        </svg>
+      </a>
+
+      <!-- Instagram -->
+      <a href="https://instagram.com/yourpage" target="_blank" class="text-gray-600 hover:text-pink-500 dark:text-gray-300 dark:hover:text-pink-400">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm0 2h10c1.7 0 3 1.3 3 3v10c0 1.7-1.3 3-3 3H7c-1.7 0-3-1.3-3-3V7c0-1.7 1.3-3 3-3zm5 3a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6zm4.8-.9a1.1 1.1 0 100 2.2 1.1 1.1 0 000-2.2z"/>
+        </svg>
+      </a>
+
+      <!-- Twitter / X -->
+      <a href="https://twitter.com/yourpage" target="_blank" class="text-gray-600 hover:text-blue-400 dark:text-gray-300 dark:hover:text-blue-300">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M22 5.8c-.8.3-1.6.6-2.5.7a4.3 4.3 0 001.9-2.4 8.4 8.4 0 01-2.7 1 4.2 4.2 0 00-7.2 3c0 .3 0 .6.1.8A12 12 0 013 4.8a4.2 4.2 0 001.3 5.7c-.6 0-1.1-.2-1.6-.4v.1c0 2 1.4 3.8 3.3 4.2-.3.1-.6.1-.9.1-.2 0-.4 0-.6-.1.4 1.6 2 2.8 3.8 2.9A8.5 8.5 0 012 19.5a12 12 0 006.5 1.9c7.8 0 12-6.5 12-12v-.6c.8-.6 1.5-1.3 2-2.1z"/>
+        </svg>
+      </a>
+
+      <!-- LinkedIn -->
+      <a href="https://linkedin.com/in/yourpage" target="_blank" class="text-gray-600 hover:text-blue-700 dark:text-gray-300 dark:hover:text-blue-500">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M4.98 3.5C4.98 4.9 3.9 6 2.5 6S0 4.9 0 3.5 1.1 1 2.5 1 5 2.1 5 3.5zM.2 8h4.6V24H.2V8zm7.8 0h4.4v2.2h.1c.6-1.1 2-2.2 4.2-2.2 4.5 0 5.3 3 5.3 6.9V24h-4.6v-7.9c0-1.9 0-4.3-2.6-4.3-2.6 0-3 2-3 4.1V24H8V8z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 dark:bg-gray-800 text-white text-center py-6">
+    <p>&copy; 2025 Goodhope Technology. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>

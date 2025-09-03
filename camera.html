@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camera Installation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <style>
+    /* Work Grid Section */
+    #work { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 40px; max-width: 900px; margin: 30px auto; padding: 10px; }
+    #work .project-link { text-decoration: none; color: inherit; }
+    #work figure { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1); transition: transform 0.3s ease; }
+    #work figure:hover { transform: scale(1.03); }
+    #work img { width: 100%; height: 180px; object-fit: cover; display: block; }
+    #work figcaption { padding: 12px; display: flex; justify-content: space-between; font-size: 14px; font-weight: 500; }
+    #work figcaption .tag { background: #111; color: #fff; font-size: 12px; padding: 2px 8px; border-radius: 8px; }
+
+    /* Navbar Dropdown Menu */
+    .navbar li { position: relative; }
+    .navbar li ul { position: absolute; top: 100%; left: 0; width: 160px; background-color: white; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); opacity: 0; visibility: hidden; transition: opacity 0.3s ease, transform 0.3s ease; transform: translateY(10px); z-index: 50; }
+    .navbar li:hover > ul { opacity: 1; visibility: visible; transform: translateY(0); }
+    .navbar li ul li a { display: block; padding: 10px 15px; color: #111; text-decoration: none; font-weight: 500; transition: all 0.3s ease; border-radius: 6px; }
+    .navbar li ul li a:hover { background-color: #3b82f6; color: white; }
+    .dark .navbar li ul { background-color: #1f2937; }
+    .dark .navbar li ul li a:hover { background-color: #2563eb; }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-900 dark:bg-gray-900 dark:text-gray-100 min-h-screen flex flex-col transition-colors duration-500">
+
+<!-- Navigation Bar -->
+<header class="bg-white dark:bg-gray-800 shadow-md sticky top-0 z-50">
+  <nav class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <div class="flex items-center space-x-4">
+      <div class="w-20 h-20 rounded-full overflow-hidden border-4 border-gray-300 shadow-md">
+        <img src="logo.jpg" alt="Profile Image" class="w-full h-full object-cover">
+      </div>
+      <div class="text-3xl font-bold tracking-wide">GoodHope<br>Technology</div>
+    </div>
+
+    <!-- Navigation Links -->
+    <ul id="navLinks" class="hidden flex-col space-y-4 font-medium md:flex md:flex-row md:space-x-6 md:space-y-0">
+      <li><a href="index.html" class="hover:text-blue-500 transition-colors">Home</a></li>
+      <li><a href="About.html" class="hover:text-blue-500 transition-colors">About</a></li>
+      <li><a href="Services.html" class="hover:text-blue-500 transition-colors">Services</a></li>
+      <li><a href="contacts.html" class="hover:text-blue-500 transition-colors">Contacts</a></li>
+    </ul>
+
+    <div class="flex items-center space-x-2">
+      <!-- Mobile Menu Button -->
+      <button id="menuToggle" class="md:hidden px-3 py-2 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white">☰</button>
+      <!-- Dark/Light Mode Button -->
+      <button id="modeToggle" class="px-4 py-2 bg-gray-200 dark:bg-gray-700 dark:text-white rounded-md shadow">🌙 Dark Mode</button>
+    </div>
+  </nav>
+</header>
+
+<!-- Scripts -->
+<script>
+  const toggleBtn = document.getElementById("modeToggle");
+  const html = document.documentElement;
+  if(localStorage.getItem("theme") === "dark"){ html.classList.add("dark"); toggleBtn.textContent = "☀️ Light Mode"; }
+  toggleBtn.addEventListener("click", ()=>{
+    html.classList.toggle("dark");
+    if(html.classList.contains("dark")){ toggleBtn.textContent="☀️ Light Mode"; localStorage.setItem("theme","dark"); }
+    else{ toggleBtn.textContent="🌙 Dark Mode"; localStorage.setItem("theme","light"); }
+  });
+
+  const menuBtn = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+  menuBtn.addEventListener("click",()=>{ navLinks.classList.toggle("hidden"); });
+</script>
+
+<main class="flex-grow">
+  <!-- Hero Section -->
+  <section class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 py-16 text-center">
+    <h1 class="text-4xl md:text-5xl font-extrabold">Camera Installation</h1>
+    <p class="mt-4 text-lg md:text-xl max-w-2xl mx-auto">
+      Professional CCTV and security camera installation services for your home or business.
+    </p>
+  </section>
+
+  <!-- Services Section -->
+  <section class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 py-16">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-center mb-12">Our Installation Services</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition transform hover:scale-105 p-6 text-center">
+          <h3 class="font-semibold text-xl mb-2">Residential Cameras</h3>
+          <p class="text-gray-600 dark:text-gray-300">Secure your home with professional camera installation and monitoring solutions.</p>
+        </div>
+        <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition transform hover:scale-105 p-6 text-center">
+          <h3 class="font-semibold text-xl mb-2">Commercial Cameras</h3>
+          <p class="text-gray-600 dark:text-gray-300">High-quality security systems for businesses, offices, and retail spaces.</p>
+        </div>
+        <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition transform hover:scale-105 p-6 text-center">
+          <h3 class="font-semibold text-xl mb-2">Network Integration</h3>
+          <p class="text-gray-600 dark:text-gray-300">Connect cameras to your network with remote access and real-time monitoring.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 py-16">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <h2 class="text-3xl font-bold mb-12">Installation Gallery</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm hover:shadow-md transition transform hover:scale-105 overflow-hidden">
+          <img src="camera1.jpg" alt="Installation 1" class="w-full h-48 object-cover">
+        </div>
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm hover:shadow-md transition transform hover:scale-105 overflow-hidden">
+          <img src="camera2.jpg" alt="Installation 2" class="w-full h-48 object-cover">
+        </div>
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm hover:shadow-md transition transform hover:scale-105 overflow-hidden">
+          <img src="camera3.jpg" alt="Installation 3" class="w-full h-48 object-cover">
+        </div>
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm hover:shadow-md transition transform hover:scale-105 overflow-hidden">
+          <img src="camera4.jpg" alt="Installation 4" class="w-full h-48 object-cover">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="bg-gray-100 dark:bg-gray-800 py-16 text-center">
+    <h2 class="text-3xl font-bold mb-6">Secure Your Space Today</h2>
+    <p class="mb-6 text-gray-700 dark:text-gray-300 max-w-2xl mx-auto">Contact us now to schedule professional camera installation and monitoring services!</p>
+    <a href="contacts.html" class="px-6 py-3 bg-teal-500 text-white rounded-lg shadow hover:bg-teal-600 transition">Contact Us</a>
+  </section>
+</main>
+
+<footer class="bg-gray-900 dark:bg-gray-800 text-white text-center py-6">
+  <p>&copy; 2025 Goodhope Technology. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
